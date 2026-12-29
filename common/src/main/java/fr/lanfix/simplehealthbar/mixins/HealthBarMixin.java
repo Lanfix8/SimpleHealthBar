@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(Gui.class) // VERIFY class name (was InGameHud)
+@Mixin(Gui.class)
 public class HealthBarMixin {
 
-    @Shadow @Final private Minecraft minecraft; // VERIFY field name (was "client" on InGameHud)
+    @Shadow @Final private Minecraft minecraft;
     @Unique
     private static final HealthBar healthBar = new HealthBar();
 

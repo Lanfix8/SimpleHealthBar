@@ -25,10 +25,10 @@ public class HealthBar {
     private static final ResourceLocation emptyHealthBar = new ResourceLocation(SimpleHealthBar.MOD_ID, "textures/gui/healthbars/empty.png");
     private static final ResourceLocation absorptionBar = new ResourceLocation(SimpleHealthBar.MOD_ID, "textures/gui/healthbars/absorption.png");
 
-//    private static final ResourceLocation heartContainer = new ResourceLocation("minecraft", "textures/gui/sprites/hud/heart/container.png");
-//    private static final ResourceLocation absorptionHeart = new ResourceLocation("minecraft", "textures/gui/sprites/hud/heart/absorbing_full.png");
-
-    private static final ResourceLocation GUI_ICONS_LOCATION = new ResourceLocation("textures/gui/icons.png");
+    private static final ResourceLocation heartContainer = new ResourceLocation("textures/gui/sprites/hud/heart/container.png");
+    private static final ResourceLocation hardcoreHeartContainer = new ResourceLocation("textures/gui/sprites/hud/heart/container_hardcore.png");
+    private static final ResourceLocation absorptionHeart = new ResourceLocation("textures/gui/sprites/hud/heart/absorbing_full.png");
+    private static final ResourceLocation hardcoreAbsorptionHeart = new ResourceLocation("textures/gui/sprites/hud/heart/absorbing_hardcore_full.png");
 
     private ResourceLocation currentBar = fullHealthBar;
     private double intermediateHealth = 0;
@@ -178,14 +178,29 @@ public class HealthBar {
         int offX = 1;
         int offY = -15;
 
-        context.blit(GUI_ICONS_LOCATION,
-                x + offX, y + offY,
-                16 + 9 * 0, 9 * (player.level().getLevelData().isHardcore() ? 5 : 0),
-                9, 9);
-        context.blit(GUI_ICONS_LOCATION,
-                x + offX, y + offY,
-                16 + 9 * 16, 9 * (player.level().getLevelData().isHardcore() ? 5 : 0),
-                9, 9);
+        if (player.level().getLevelData().isHardcore()) {
+            context.blit(hardcoreHeartContainer,
+                    x + offX, y + offY,
+                    0, 0,
+                    9, 9,
+                    9, 9);
+            context.blit(hardcoreAbsorptionHeart,
+                    x + offX, y + offY,
+                    0, 0,
+                    9, 9,
+                    9, 9);
+        } else {
+            context.blit(heartContainer,
+                    x + offX, y + offY,
+                    0, 0,
+                    9, 9,
+                    9, 9);
+            context.blit(absorptionHeart,
+                    x + offX, y + offY,
+                    0, 0,
+                    9, 9,
+                    9, 9);
+        }
     }
 
 }

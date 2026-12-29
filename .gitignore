@@ -10,3 +10,6 @@
 /forge/build/
 /forge/.gradle/
 /forge/run/
+/neoforge/build/
+/neoforge/.gradle/
+/neoforge/run/
