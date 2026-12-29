@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "fr.lanfix.simplehealthbar.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+    "HealthBarMixin"
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
