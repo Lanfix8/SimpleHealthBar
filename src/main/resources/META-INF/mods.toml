@@ -11,6 +11,7 @@ description = '''
 Simple Health Bar provides a cool custom health bar replacing the default hearts!
 '''
 logoFile = "assets/simplehealthbar/icon.png"
+iconFile = "assets/simplehealthbar/icon.png"
 
 [[dependencies.simplehealthbar]]
 modId = "${loader}"

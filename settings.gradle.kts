@@ -25,6 +25,13 @@ stonecutter {
         mc("1.21.4", "fabric", "forge", "neoforge")
         mc("1.21.8", "fabric", "forge", "neoforge")
         mc("1.21.11", "fabric", "neoforge")
+
+        listOf("26.1.2", "26.2", "26.3", "26.4.1").forEach { mc ->
+            listOf("fabric", "neoforge").forEach { loader ->
+                version("$mc-$loader", mc).buildscript = "build.unobf.gradle.kts"
+            }
+        }
+
         vcsVersion = "1.20.2-fabric"
     }
 }
