@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "${javafml_range}"
+license = "CC0-1.0"
+
+[[mods]]
+modId = "simplehealthbar"
+version = "${version}"
+displayName = "SimpleHealthBar"
+authors = "Lanfix"
+description = '''
+Simple Health Bar provides a cool custom health bar replacing the default hearts!
+'''
+logoFile = "assets/simplehealthbar/icon.png"
+
+[[dependencies.simplehealthbar]]
+modId = "${loader}"
+${dependency_required}
+versionRange = "${loader_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.simplehealthbar]]
+modId = "minecraft"
+${dependency_required}
+versionRange = "[${minecraft}]"
+ordering = "NONE"
+side = "BOTH"
